@@ -1,43 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-  <title id="title">Laiqa Khan — Full-Stack and Agentic AI Engineer</title>
-  <desc id="desc">A modern engineering profile banner showing Laiqa Khan's focus across full-stack products, AI agents, APIs, and cloud infrastructure.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+  <title id="title">Laiqa Khan — Full-Stack, Agentic AI, and Cloud-Native Engineer</title>
+  <desc id="desc">A glass-inspired profile banner with translucent panels representing full-stack products, agentic workflows, and cloud infrastructure.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0D1117"/>
-      <stop offset="1" stop-color="#111827"/>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#07111F"/>
+      <stop offset=".55" stop-color="#101B35"/>
+      <stop offset="1" stop-color="#15112E"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#58A6FF"/>
-      <stop offset="1" stop-color="#3DDC97"/>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#67E8F9"/>
+      <stop offset=".52" stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#C084FC"/>
     </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#A5B4FC" stop-opacity=".035"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#C7D2FE" stroke-opacity=".07"/>
+    </pattern>
   </defs>
-  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
-  <rect x="0" y="0" width="1200" height="5" fill="url(#accent)"/>
+  <rect width="1200" height="390" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="390" rx="28" fill="url(#grid)"/>
+  <circle cx="1020" cy="72" r="220" fill="#6366F1" opacity=".12"/>
+  <circle cx="690" cy="375" r="210" fill="#06B6D4" opacity=".08"/>
+  <path d="M0 330C220 285 350 382 572 330s402-25 628 5v55H0z" fill="#050B16" opacity=".4"/>
   <g font-family="Inter,Segoe UI,Arial,sans-serif">
-    <text x="64" y="78" fill="#58A6FF" font-size="14" font-weight="750" letter-spacing="4">LAIQA KHAN / ENGINEERING PROFILE</text>
-    <text x="64" y="158" fill="#C9D1D9" font-size="22" font-weight="500">Full-Stack Web Developer</text>
-    <text x="64" y="188" fill="#C9D1D9" font-size="22" font-weight="500">Cloud-Native Agentic AI Engineer</text>
-    <rect x="64" y="218" width="44" height="3" rx="1.5" fill="#58A6FF"/>
-    <text x="122" y="223" fill="#8B949E" font-size="12" letter-spacing="1.4">TypeScript · PYTHON · MCP · CLOUD</text>
+    <text x="64" y="76" fill="#A5F3FC" font-size="13" font-weight="700" letter-spacing="3">FULL-STACK  ·  AGENTIC AI  ·  CLOUD-NATIVE</text>
+    <text x="62" y="151" fill="#F8FAFC" font-size="52" font-weight="750">Laiqa Khan</text>
+    <text x="65" y="192" fill="#D8E2F0" font-size="20" font-weight="550">From polished interfaces to dependable AI systems.</text>
+    <text x="65" y="224" fill="#9BAAC0" font-size="15">Building with TypeScript, Python, MCP, and cloud-native tools.</text>
+    <rect x="64" y="265" width="205" height="43" rx="21" fill="#FFFFFF" fill-opacity=".09" stroke="#A5F3FC" stroke-opacity=".38"/>
+    <circle cx="86" cy="286" r="5" fill="#6EE7B7"/>
+    <text x="101" y="291" fill="#E0F2FE" font-size="12" font-weight="700" letter-spacing="1">DESIGN · BUILD · SHIP</text>
   </g>
-  <g fill="none" stroke="#30363D" stroke-width="1.5">
-    <path d="M790 90H1008M790 160H1008M790 230H1008"/>
+  <g fill="none" stroke="url(#accent)" stroke-opacity=".55" stroke-width="1.5">
+    <path d="M824 192h28m145 0h28M923 268v25"/>
+    <circle cx="838" cy="192" r="3" fill="#67E8F9"/>
+    <circle cx="1011" cy="192" r="3" fill="#C084FC"/>
   </g>
   <g font-family="Inter,Segoe UI,Arial,sans-serif" text-anchor="middle">
-    <rect x="710" y="58" width="158" height="64" rx="10" fill="#161B22" stroke="#30363D"/>
-    <text x="789" y="85" fill="#F0F6FC" font-size="14" font-weight="700">FULL-STACK</text>
-    <text x="789" y="107" fill="#8B949E" font-size="11">Next.js · React · APIs</text>
-    <circle cx="1008" cy="90" r="38" fill="#161B22" stroke="#58A6FF" stroke-width="2"/>
-    <text x="1008" y="96" fill="#58A6FF" font-size="22" font-weight="750">UI</text>
-    <rect x="710" y="128" width="158" height="64" rx="10" fill="#161B22" stroke="#30363D"/>
-    <text x="789" y="155" fill="#F0F6FC" font-size="14" font-weight="700">AGENTIC AI</text>
-    <text x="789" y="177" fill="#8B949E" font-size="11">Tools · MCP · Workflows</text>
-    <circle cx="1008" cy="160" r="38" fill="#161B22" stroke="#3DDC97" stroke-width="2"/>
-    <text x="1008" y="166" fill="#3DDC97" font-size="22" font-weight="750">AI</text>
-    <rect x="710" y="198" width="158" height="64" rx="10" fill="#161B22" stroke="#30363D"/>
-    <text x="789" y="225" fill="#F0F6FC" font-size="14" font-weight="700">CLOUD</text>
-    <text x="789" y="247" fill="#8B949E" font-size="11">Workers · Python · Data</text>
-    <circle cx="1008" cy="230" r="38" fill="#161B22" stroke="#A371F7" stroke-width="2"/>
-    <text x="1008" y="236" fill="#A371F7" font-size="22" font-weight="750">API</text>
+    <rect x="660" y="125" width="164" height="143" rx="18" fill="url(#panel)" stroke="#67E8F9" stroke-opacity=".48"/>
+    <rect x="677" y="143" width="38" height="5" rx="2.5" fill="#67E8F9" opacity=".85"/>
+    <text x="742" y="190" fill="#F0FDFF" font-size="16" font-weight="700">PRODUCTS</text>
+    <text x="742" y="216" fill="#B6C7DA" font-size="12">Next.js · React · APIs</text>
+    <text x="742" y="240" fill="#67E8F9" font-size="11" font-weight="700" letter-spacing="1">FULL-STACK</text>
+    <rect x="852" y="125" width="164" height="143" rx="18" fill="url(#panel)" stroke="#A5B4FC" stroke-opacity=".53"/>
+    <rect x="869" y="143" width="38" height="5" rx="2.5" fill="#A5B4FC" opacity=".9"/>
+    <text x="934" y="190" fill="#F5F3FF" font-size="16" font-weight="700">AGENTS</text>
+    <text x="934" y="216" fill="#C5CBE0" font-size="12">Tools · MCP · Workflows</text>
+    <text x="934" y="240" fill="#C4B5FD" font-size="11" font-weight="700" letter-spacing="1">AGENTIC AI</text>
+    <rect x="1044" y="125" width="120" height="143" rx="18" fill="url(#panel)" stroke="#6EE7B7" stroke-opacity=".5"/>
+    <rect x="1061" y="143" width="38" height="5" rx="2.5" fill="#6EE7B7" opacity=".9"/>
+    <text x="1104" y="190" fill="#ECFDF5" font-size="15" font-weight="700">CLOUD</text>
+    <text x="1104" y="216" fill="#C5D8D1" font-size="11">Workers · Data</text>
+    <text x="1104" y="240" fill="#6EE7B7" font-size="10" font-weight="700" letter-spacing="1">SHIP</text>
   </g>
+  <rect x="1" y="1" width="1198" height="388" rx="27" fill="none" stroke="#E0E7FF" stroke-opacity=".18"/>
 </svg>
