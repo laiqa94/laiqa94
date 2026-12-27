@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Synchronize the curated project table in the profile README."""
 
+import html
 import json
 import os
 import re
 import sys
+from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
@@ -19,6 +22,12 @@ PROJECTS_PATH = ROOT / ".github" / "featured-projects.json"
 README_PATH = ROOT / "README.md"
 START_MARKER = "<!-- AUTO:START -->"
 END_MARKER = "<!-- AUTO:END -->"
+TECH_START_MARKER = "<!-- TECH:START -->"
+TECH_END_MARKER = "<!-- TECH:END -->"
+STATS_START_MARKER = "<!-- STATS:START -->"
+STATS_END_MARKER = "<!-- STATS:END -->"
+ACTIVITY_START_MARKER = "<!-- ACTIVITY:START -->"
+ACTIVITY_END_MARKER = "<!-- ACTIVITY:END -->"
 USER_AGENT = "laiqa94-profile-readme"
 
 
@@ -41,17 +50,122 @@ def markdown_cell(value):
     return value.replace("\\", "\\\\").replace("|", "\\|").strip()
 
 
-def replace_projects_section(readme, content):
+def replace_managed_section(readme, content, start_marker, end_marker):
     pattern = re.compile(
-        re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER), re.DOTALL
+        re.escape(start_marker) + r".*?" + re.escape(end_marker), re.DOTALL
     )
-    replacement = f"{START_MARKER}\n{content}\n{END_MARKER}"
+    replacement = f"{start_marker}\n{content}\n{end_marker}"
     updated, count = pattern.subn(lambda _: replacement, readme)
     if count != 1:
         raise ValueError(
-            f"Expected exactly one managed projects section, found {count}"
+            f"Expected exactly one managed section ({start_marker}), found {count}"
         )
     return updated
+
+
+def replace_projects_section(readme, content):
+    return replace_managed_section(readme, content, START_MARKER, END_MARKER)
+
+
+def get_public_repositories(token):
+    repositories = []
+    for page in range(1, 11):
+        batch = request_json(
+            f"{API_ROOT}/users/{USERNAME}/repos"
+            f"?type=owner&sort=pushed&per_page=100&page={page}",
+            token,
+        )
+        repositories.extend(
+            repository
+            for repository in batch
+            if not repository["fork"]
+            and not repository["archived"]
+            and repository["name"].casefold() != USERNAME.casefold()
+        )
+        if len(batch) < 100:
+            break
+    return repositories
+
+
+def weekly_activity(events, now=None):
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=7)
+    counts = Counter()
+    for event in events:
+        created_at = datetime.fromisoformat(
+            event["created_at"].replace("Z", "+00:00")
+        )
+        if created_at < cutoff:
+            continue
+        event_type = event["type"]
+        if event_type == "PushEvent":
+            counts["commits"] += event.get("payload", {}).get("size", 0)
+        elif event_type == "PullRequestEvent":
+            counts["pull requests"] += 1
+        elif event_type == "IssuesEvent":
+            counts["issues"] += 1
+        elif event_type == "IssueCommentEvent":
+            counts["issue / PR comments"] += 1
+    return counts
+
+
+def get_weekly_activity(token):
+    events_in_week = []
+    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+    for page in range(1, 11):
+        events = request_json(
+            f"{API_ROOT}/users/{USERNAME}/events?per_page=100&page={page}",
+            token,
+        )
+        if not events:
+            break
+        events_in_week.extend(events)
+        oldest_event = datetime.fromisoformat(
+            events[-1]["created_at"].replace("Z", "+00:00")
+        )
+        if oldest_event < cutoff or len(events) < 100:
+            break
+    return weekly_activity(events_in_week)
+
+
+def render_tech_badges(repositories):
+    languages = Counter(
+        repo["language"] for repo in repositories if repo.get("language")
+    )
+    if not languages:
+        return "<code>No language data yet.</code>"
+    return " ".join(
+        f"<code>{html.escape(language)}</code>"
+        for language, _ in languages.most_common(8)
+    )
+
+
+def render_stats(repositories):
+    stars = sum(repo["stargazers_count"] for repo in repositories)
+    forks = sum(repo["forks_count"] for repo in repositories)
+    return "\n".join(
+        [
+            "| Public projects | Stars | Forks |",
+            "|--:|--:|--:|",
+            f"| {len(repositories)} | {stars} | {forks} |",
+        ]
+    )
+
+
+def render_activity(activity):
+    rows = [
+        "| Last 7 days (public GitHub events) | Count |",
+        "|:--|--:|",
+    ]
+    rows.extend(
+        f"| {label} | {activity[key]} |"
+        for key, label in (
+            ("commits", "Commits"),
+            ("pull requests", "Pull requests"),
+            ("issues", "Issues"),
+            ("issue / PR comments", "Issue / PR comments"),
+        )
+    )
+    return "\n".join(rows)
 
 
 def validate_demo_url(url):
@@ -188,10 +302,30 @@ def update_readme(token):
             raise ValueError(f"Repository has no pushed_at timestamp: {name}")
         repositories[name] = repository
 
+    all_repositories = get_public_repositories(token)
+    activity = get_weekly_activity(token)
     readme = README_PATH.read_text(encoding="utf-8")
     updated = replace_projects_section(
         readme,
         render_projects(projects, repositories),
+    )
+    updated = replace_managed_section(
+        updated,
+        render_tech_badges(all_repositories),
+        TECH_START_MARKER,
+        TECH_END_MARKER,
+    )
+    updated = replace_managed_section(
+        updated,
+        render_stats(all_repositories),
+        STATS_START_MARKER,
+        STATS_END_MARKER,
+    )
+    updated = replace_managed_section(
+        updated,
+        render_activity(activity),
+        ACTIVITY_START_MARKER,
+        ACTIVITY_END_MARKER,
     )
     if updated != readme:
         README_PATH.write_text(updated, encoding="utf-8")
