@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize the curated project table in the profile README."""
+"""Synchronize the curated projects in the profile README."""
 
 import json
 import os
@@ -36,7 +36,7 @@ def request_json(url, token):
         return json.load(response)
 
 
-def markdown_cell(value):
+def markdown_text(value):
     value = re.sub(r"\s+", " ", str(value))
     return value.replace("\\", "\\\\").replace("|", "\\|").strip()
 
@@ -109,19 +109,22 @@ def validate_demo_url(url):
 
 
 def render_projects(projects, repositories):
-    rows = [
-        "| Project | Architecture | Live demo | Repository |",
-        "|:--|:--|:--|:--|",
-    ]
+    sections = []
     for project in projects:
-        name = markdown_cell(repositories[project["repo"]]["name"])
-        summary = markdown_cell(project["architecture"])
         repository = repositories[project["repo"]]
+        name = markdown_text(repository["name"])
+        summary = markdown_text(project["architecture"])
         repo_url = f"https://github.com/{USERNAME}/{quote(repository['name'])}"
+        links = [f"[Repository]({repo_url})"]
         demo_url = validate_demo_url((repository.get("homepage") or "").strip())
-        demo = f"[open]({demo_url.replace(')', '%29')})" if demo_url else "—"
-        rows.append(f"| {name} | {summary} | {demo} | [repo]({repo_url}) |")
-    return "\n".join(rows)
+        if demo_url:
+            safe_demo_url = demo_url.replace(")", "%29")
+            label = "Project site" if "agentfactory.panaversity.org" in urlsplit(demo_url).hostname else "Live demo"
+            links.append(f"[{label}]({safe_demo_url})")
+        sections.append(
+            f"### [{name}]({repo_url})\n\n{summary}\n\n" + " · ".join(links)
+        )
+    return "\n\n".join(sections)
 
 
 def verify_readme_media(readme):
