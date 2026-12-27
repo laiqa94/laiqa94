@@ -1,14 +1,14 @@
 [
   {
-    "repo": "500-mcqs",
-    "architecture": "TypeScript assessment app with interactive question flows and a Vercel deployment."
+    "repo": "learn-MCP",
+    "architecture": "A hands-on bootcamp for multi-tenant MCP servers and MCP Apps, built around Cloudflare Workers, Neon, and Better Auth."
+  },
+  {
+    "repo": "game-master-agent",
+    "architecture": "A multi-agent tabletop game master built with Python, the OpenAI Agents SDK, and Chainlit."
   },
   {
     "repo": "phase_2-todo_stack_web_application",
-    "architecture": "Next.js task experience backed by a Python API, with separate frontend and backend deployments."
-  },
-  {
-    "repo": "Physical-AI-book",
-    "architecture": "Modular learning platform for Physical AI, robotics, simulation, and hands-on labs."
+    "architecture": "A full-stack task manager pairing a Next.js frontend with a separately deployed Python API."
   }
 ]
