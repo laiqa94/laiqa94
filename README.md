@@ -1,46 +1,34 @@
 <div align="center">
-  <img src="assets/signature-architecture.svg" width="100%" alt="Laiqa Khan — Full-Stack Web Developer and Cloud-Native Agentic AI Engineer">
+  <img src="assets/signature-architecture.svg" width="100%" alt="Laiqa Khan — Full-Stack Web Developer, Cloud-Native Agentic AI Engineer, and Forward Deploy Engineer">
 </div>
 
 <div align="center">
-  <a href="https://github.com/laiqa94?tab=repositories">
-    <img src="https://img.shields.io/badge/Explore-My_Repositories-2f81f7?style=for-the-badge&logo=github&logoColor=white" alt="Explore my repositories">
-  </a>
+
+![Full-Stack Web Developer](https://img.shields.io/badge/Full--Stack_Web_Developer-2563EB?style=for-the-badge)
+![Cloud-Native Agentic AI Engineer](https://img.shields.io/badge/Cloud--Native_Agentic_AI_Engineer-7C3AED?style=for-the-badge)
+![Forward Deploy Engineer](https://img.shields.io/badge/Forward_Deploy_Engineer-0891B2?style=for-the-badge)
+
+<a href="https://github.com/laiqa94/laiqa94/actions/workflows/sync-profile.yml"><img src="https://github.com/laiqa94/laiqa94/actions/workflows/sync-profile.yml/badge.svg" alt="Daily profile project sync"></a>
+
 </div>
 
 ## About
 
-I am **Laiqa Khan**, a Full-Stack Web Developer and Cloud-Native Agentic AI Engineer based in Karachi, Pakistan. I design and build production-minded applications that connect polished web interfaces, reliable backend services, AI agents, and scalable cloud infrastructure.
+I’m **Laiqa Khan**, a Karachi-based engineer who connects thoughtful product interfaces to dependable services and cloud infrastructure. I build end-to-end web experiences and agentic systems, with a focus on turning useful ideas into clear, deployable products.
 
-My approach combines practical engineering with careful system design: clear contracts, focused services, observable behavior, and maintainable code.
+My current work explores **agentic workflows**, **MCP servers**, and **cloud-native architectures**. I design agents that can use tools and services through well-defined interfaces, then pair them with secure APIs, durable data, and deployment paths that are practical to operate. From polished React interfaces to serverless and Python backends, I care about the whole path from user intent to reliable execution.
 
-<table>
-  <tr>
-    <td><strong>Currently focused on</strong></td>
-    <td>Agentic workflows · MCP servers · cloud-native architectures</td>
-  </tr>
-  <tr>
-    <td><strong>Core stack</strong></td>
-    <td>TypeScript · Python · Next.js · React · FastAPI · Cloudflare Workers</td>
-  </tr>
-  <tr>
-    <td><strong>Data and deployment</strong></td>
-    <td>PostgreSQL · Neon · Vercel · Docker · Git</td>
-  </tr>
-  <tr>
-    <td><strong>Location</strong></td>
-    <td>Karachi, Pakistan</td>
-  </tr>
-</table>
+- **Agentic systems:** tool orchestration, OpenAI SDK integrations, and workflows that make model-driven tasks useful and observable.
+- **MCP:** servers and integrations that give AI assistants structured access to tools, data, and application capabilities.
+- **Cloud-native product engineering:** typed APIs, managed PostgreSQL, serverless runtimes, container workflows, and production-oriented deployment.
 
-## What I Build
+## Technical Expertise
 
-- Full-stack web applications with typed TypeScript frontends and Python or Node.js backends
-- Agentic AI systems that coordinate tools, services, and structured workflows
-- MCP integrations for developer tools, AI assistants, and cloud-based applications
-- Cloud-native services designed for reliable deployment and incremental iteration
+**Core stack**  
+TypeScript · Python · Next.js · React · FastAPI · Cloudflare Workers · OpenAI SDK
 
-## Technology
+**Data & deployment**  
+PostgreSQL · Neon · Vercel · Docker · Git
 
 <div align="center">
 
@@ -49,36 +37,46 @@ My approach combines practical engineering with careful system design: clear con
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langgraph&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![OpenAI SDK](https://img.shields.io/badge/OpenAI_SDK-412991?style=flat-square&logo=openai&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Neon](https://img.shields.io/badge/Neon-00E599?style=flat-square&logo= neon&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
 </div>
 
-## Featured Engineering
+## Pinned Projects
+
+A quick look at selected work across MCP infrastructure, agentic AI, and full-stack product delivery. The project list and available live links refresh automatically.
 
 <!-- AUTO:START -->
-| Project | Architecture | Live demo | Repository |
-|:--|:--|:--|:--|
-| 500-mcqs | TypeScript assessment app with interactive question flows and a Vercel deployment. | [open](https://500-mcqs.vercel.app) | [repo](https://github.com/laiqa94/500-mcqs) |
-| phase_2-todo_stack_web_application | Next.js task experience backed by a Python API, with separate frontend and backend deployments. | [open](https://phase-2-todo-stack-web-application-xi.vercel.app/login) | [repo](https://github.com/laiqa94/phase_2-todo_stack_web_application) |
-| Physical-AI-book | Modular learning platform for Physical AI, robotics, simulation, and practical labs. | [open](https://physical-ai-book-drab.vercel.app) | [repo](https://github.com/laiqa94/Physical-AI-book) |
+### [learn-MCP](https://github.com/laiqa94/learn-MCP)
+
+A hands-on bootcamp for multi-tenant MCP servers and MCP Apps, built around Cloudflare Workers, Neon, and Better Auth.
+
+[Repository](https://github.com/laiqa94/learn-MCP) · [Project site](https://agentfactory.panaversity.org/building-ai-workers/overview/)
+
+### [game-master-agent](https://github.com/laiqa94/game-master-agent)
+
+A multi-agent tabletop game master built with Python, the OpenAI Agents SDK, and Chainlit.
+
+[Repository](https://github.com/laiqa94/game-master-agent)
+
+### [phase_2-todo_stack_web_application](https://github.com/laiqa94/phase_2-todo_stack_web_application)
+
+A full-stack task manager pairing a Next.js frontend with a separately deployed Python API.
+
+[Repository](https://github.com/laiqa94/phase_2-todo_stack_web_application) · [Live demo](https://phase-2-todo-stack-web-application-xi.vercel.app/login)
 <!-- AUTO:END -->
 
-## Engineering Principles
+## How I Work
 
-- **Ship complete systems** — user experience, APIs, state, deployment, and observability.
-- **Keep boundaries explicit** — typed contracts, focused services, and predictable tool orchestration.
-- **Prefer measurable progress** — small iterations, automated checks, and production feedback.
-- **Build for maintainability** — readable code, clear documentation, and reproducible workflows.
+- **Design for the full journey:** connect intuitive interfaces, clear APIs, data, and deployment.
+- **Make boundaries explicit:** use typed contracts and focused services to keep systems understandable.
+- **Build for real use:** favor maintainable implementations, iterative delivery, and observable behavior.
 
 ## Connect
 
-- Explore the repositories: [github.com/laiqa94](https://github.com/laiqa94)
-- Open to engineering collaboration and learning-oriented projects.
-
-<div align="center">
-  <sub>Featured projects refresh daily. Demo links remain visible only after an HTTPS availability check.</sub>
-</div>
+Explore more on [GitHub](https://github.com/laiqa94) or browse [all repositories](https://github.com/laiqa94?tab=repositories).
