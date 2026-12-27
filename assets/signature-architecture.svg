@@ -15,11 +15,10 @@
   <rect x="0" y="0" width="1200" height="5" fill="url(#accent)"/>
   <g font-family="Inter,Segoe UI,Arial,sans-serif">
     <text x="64" y="78" fill="#58A6FF" font-size="14" font-weight="750" letter-spacing="4">LAIQA KHAN / ENGINEERING PROFILE</text>
-    <text x="64" y="158" fill="#F0F6FC" font-size="62" font-weight="720" letter-spacing="-2.5">Build. Connect. Ship.</text>
-    <text x="64" y="201" fill="#C9D1D9" font-size="22" font-weight="500">Full-Stack Web Developer</text>
-    <text x="64" y="231" fill="#C9D1D9" font-size="22" font-weight="500">Cloud-Native Agentic AI Engineer</text>
-    <rect x="64" y="258" width="44" height="3" rx="1.5" fill="#58A6FF"/>
-    <text x="122" y="263" fill="#8B949E" font-size="12" letter-spacing="1.4">TypeScript · PYTHON · MCP · CLOUD</text>
+    <text x="64" y="158" fill="#C9D1D9" font-size="22" font-weight="500">Full-Stack Web Developer</text>
+    <text x="64" y="188" fill="#C9D1D9" font-size="22" font-weight="500">Cloud-Native Agentic AI Engineer</text>
+    <rect x="64" y="218" width="44" height="3" rx="1.5" fill="#58A6FF"/>
+    <text x="122" y="223" fill="#8B949E" font-size="12" letter-spacing="1.4">TypeScript · PYTHON · MCP · CLOUD</text>
   </g>
   <g fill="none" stroke="#30363D" stroke-width="1.5">
     <path d="M790 90H1008M790 160H1008M790 230H1008"/>
