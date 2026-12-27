@@ -17,9 +17,9 @@
 
 ## Selected engineering
 
+<!-- AUTO:START -->
 | Project | Architecture | Live demo | Repository |
 |:--|:--|:--|:--|
-<!-- AUTO:START -->
 | 500-mcqs | TypeScript assessment app with interactive question flows and a Vercel deployment. | [open](https://500-mcqs.vercel.app) | [repo](https://github.com/laiqa94/500-mcqs) |
 | phase_2-todo_stack_web_application | Next.js task experience backed by a Python API, with separate frontend and backend deployments. | [open](https://phase-2-todo-stack-web-application-xi.vercel.app/login) | [repo](https://github.com/laiqa94/phase_2-todo_stack_web_application) |
 | Physical-AI-book | Modular learning platform for Physical AI, robotics, simulation, and practical labs. | [open](https://physical-ai-book-drab.vercel.app) | [repo](https://github.com/laiqa94/Physical-AI-book) |

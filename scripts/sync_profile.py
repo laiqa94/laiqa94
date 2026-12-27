@@ -109,7 +109,10 @@ def validate_demo_url(url):
 
 
 def render_projects(projects, repositories):
-    rows = []
+    rows = [
+        "| Project | Architecture | Live demo | Repository |",
+        "|:--|:--|:--|:--|",
+    ]
     for project in projects:
         name = markdown_cell(repositories[project["repo"]]["name"])
         summary = markdown_cell(project["architecture"])

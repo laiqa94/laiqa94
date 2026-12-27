@@ -103,6 +103,7 @@ class SyncProfileTests(unittest.TestCase):
             self.assertEqual(readme_path.stat().st_mtime_ns, written_at)
             self.assertTrue(updated.startswith("Intro\n"))
             self.assertTrue(updated.endswith("\nOutro"))
+            self.assertIn("| Project | Architecture | Live demo | Repository |", updated)
             self.assertIn(
                 "| learn-MCP | MCP server. | — | "
                 "[repo](https://github.com/laiqa94/learn-MCP) |",
