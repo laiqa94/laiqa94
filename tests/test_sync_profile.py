@@ -58,7 +58,8 @@ class SyncProfileTests(unittest.TestCase):
             "game-master-agent": {"name": "game-master-agent", "homepage": ""},
         }
 
-        rendered = render_projects(projects, repositories)
+        with patch("sync_profile.validate_demo_url", side_effect=lambda url: url):
+            rendered = render_projects(projects, repositories)
 
         self.assertIn("### [learn-MCP](https://github.com/laiqa94/learn-MCP)", rendered)
         self.assertIn("MCP server.", rendered)
