@@ -15,6 +15,12 @@
 | **Agentic & MCP Systems** | OpenAI SDK · CrewAI · LangGraph · MCP · tool orchestration |
 | **Cloud & Edge** | Cloudflare Workers · serverless APIs · cloud-native delivery |
 
+## Toolkit
+
+<!-- TECH:START -->
+<code>TypeScript</code> <code>Python</code> <code>JavaScript</code> <code>HTML</code> <code>PowerShell</code> <code>CSS</code>
+<!-- TECH:END -->
+
 ## Selected engineering
 
 <!-- AUTO:START -->
@@ -31,4 +37,23 @@
 |:--|:--|:--|
 | Karachi, Pakistan | Full-stack products · agentic AI · MCP | TypeScript · Python · Cloudflare Workers |
 
-<sub>Project highlights refresh daily. Demo links are published only after an HTTPS availability check.</sub>
+## GitHub snapshot
+
+<!-- STATS:START -->
+| Public projects | Stars | Forks |
+|--:|--:|--:|
+| 119 | 5 | 2 |
+<!-- STATS:END -->
+
+### Recent activity
+
+<!-- ACTIVITY:START -->
+| Last 7 days (public GitHub events) | Count |
+|:--|--:|
+| Commits | 0 |
+| Pull requests | 2 |
+| Issues | 0 |
+| Issue / PR comments | 0 |
+<!-- ACTIVITY:END -->
+
+<sub>Project highlights, technology tags, and stats refresh daily. Demo links are published only after an HTTPS availability check.</sub>
