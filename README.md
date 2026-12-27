@@ -24,11 +24,9 @@ My current work explores **agentic workflows**, **MCP servers**, and **cloud-nat
 
 ## Technical Expertise
 
-**Core stack**  
-TypeScript · Python · Next.js · React · FastAPI · Cloudflare Workers · OpenAI SDK
+**Core stack:** TypeScript · Python · Next.js · React · FastAPI · Cloudflare Workers · OpenAI SDK
 
-**Data & deployment**  
-PostgreSQL · Neon · Vercel · Docker · Git
+**Data & deployment:** PostgreSQL · Neon · Vercel · Docker · Git
 
 <div align="center">
 
