@@ -3,19 +3,48 @@
 </div>
 
 <div align="center">
-  <strong>FULL-STACK WEB DEVELOPER · CLOUD-NATIVE AGENTIC AI ENGINEER</strong><br>
-  TypeScript interfaces, Python services, and agent systems built to ship.
+  <a href="https://github.com/laiqa94?tab=repositories">
+    <img src="https://img.shields.io/badge/Explore-My_Repositories-2f81f7?style=for-the-badge&logo=github&logoColor=white" alt="Explore my repositories">
+  </a>
 </div>
 
-## Capabilities
+## About
 
-| Practice | Systems |
-|:--|:--|
-| **Frontend & Full-Stack** | TypeScript · Next.js · Python · product UI · typed APIs |
-| **Agentic & MCP Systems** | OpenAI SDK · CrewAI · LangGraph · MCP · tool orchestration |
-| **Cloud & Edge** | Cloudflare Workers · serverless APIs · cloud-native delivery |
+I design and build **production-minded full-stack applications**, **agentic AI systems**, and **cloud-native developer tools**. My work connects polished TypeScript interfaces with Python services, MCP integrations, and reliable serverless infrastructure.
 
-## Selected engineering
+<table>
+  <tr>
+    <td><strong>Currently exploring</strong></td>
+    <td>Agentic workflows · MCP servers · cloud-native architectures</td>
+  </tr>
+  <tr>
+    <td><strong>Working with</strong></td>
+    <td>TypeScript · Python · Next.js · FastAPI · Cloudflare Workers</td>
+  </tr>
+  <tr>
+    <td><strong>Based in</strong></td>
+    <td>Karachi, Pakistan</td>
+  </tr>
+</table>
+
+## Technology
+
+<div align="center">
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langgraph&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+
+</div>
+
+## Featured engineering
 
 <!-- AUTO:START -->
 | Project | Architecture | Live demo | Repository |
@@ -25,10 +54,12 @@
 | Physical-AI-book | Modular learning platform for Physical AI, robotics, simulation, and practical labs. | [open](https://physical-ai-book-drab.vercel.app) | [repo](https://github.com/laiqa94/Physical-AI-book) |
 <!-- AUTO:END -->
 
-## Status
+## Engineering principles
 
-| BASE | FOCUS | BUILD |
-|:--|:--|:--|
-| Karachi, Pakistan | Full-stack products · agentic AI · MCP | TypeScript · Python · Cloudflare Workers |
+- **Ship complete systems** — user experience, APIs, state, deployment, and observability.
+- **Keep boundaries explicit** — typed contracts, focused services, and predictable tool orchestration.
+- **Prefer measurable progress** — small iterations, automated checks, and production feedback.
 
-<sub>Project highlights refresh daily. Demo links are published only after an HTTPS availability check.</sub>
+<div align="center">
+  <sub>Featured projects refresh daily. Demo links remain visible only after an HTTPS availability check.</sub>
+</div>
