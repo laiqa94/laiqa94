@@ -1,36 +1,34 @@
 <div align="center">
-  <img src="assets/identity-mark.svg" width="76" height="76" alt="Laiqa Khan identity mark">
-  <h1>Laiqa Khan</h1>
-  <p><strong>Full-Stack Web Developer · Cloud-Native Agentic AI Engineer</strong></p>
-  <p>Designing useful web products and reliable AI systems—from typed interfaces to agents and edge deployments.</p>
+  <img src="assets/signature-architecture.svg" width="100%" alt="Laiqa Khan — Full-Stack Web Developer and Cloud-Native Agentic AI Engineer">
+</div>
+
+<div align="center">
+  <strong>FULL-STACK WEB DEVELOPER · CLOUD-NATIVE AGENTIC AI ENGINEER</strong><br>
+  TypeScript interfaces, Python services, and agent systems built to ship.
 </div>
 
 ## Capabilities
 
-| Domain | Focus | Tools |
-|:--|:--|:--|
-| **Full-Stack** | Product UI, typed APIs, backend services | TypeScript · Next.js · Python |
-| **Agentic Systems** | Tool-using agents, orchestration, context protocols | OpenAI SDK · CrewAI · LangGraph · MCP |
-| **Cloud & Edge** | Serverless services, edge runtimes, deployment | Cloudflare Workers · APIs · cloud-native delivery |
+| Practice | Systems |
+|:--|:--|
+| **Frontend & Full-Stack** | TypeScript · Next.js · Python · product UI · typed APIs |
+| **Agentic & MCP Systems** | OpenAI SDK · CrewAI · LangGraph · MCP · tool orchestration |
+| **Cloud & Edge** | Cloudflare Workers · serverless APIs · cloud-native delivery |
 
 ## Selected engineering
 
-Three projects across agent infrastructure, full-stack product work, and applied AI learning. Demo links appear only after an HTTPS availability check.
+| Project | Architecture | Live demo | Repository |
+|:--|:--|:--|:--|
+<!-- AUTO:START -->
+| 500-mcqs | TypeScript assessment app with interactive question flows and a Vercel deployment. | [open](https://500-mcqs.vercel.app) | [repo](https://github.com/laiqa94/500-mcqs) |
+| phase_2-todo_stack_web_application | Next.js task experience backed by a Python API, with separate frontend and backend deployments. | [open](https://phase-2-todo-stack-web-application-xi.vercel.app/login) | [repo](https://github.com/laiqa94/phase_2-todo_stack_web_application) |
+| Physical-AI-book | Modular learning platform for Physical AI, robotics, simulation, and practical labs. | [open](https://physical-ai-book-drab.vercel.app) | [repo](https://github.com/laiqa94/Physical-AI-book) |
+<!-- AUTO:END -->
 
-<!-- AUTO:PROJECTS:START -->
-| Project | Architecture | Live demo | Repository | Status | Activity |
-|:--|:--|:--|:--|:--|:--|
-| learn-MCP | Multi-tenant MCP server and MCP Apps on Cloudflare Workers, with Neon and Better Auth. | — | [repo](https://github.com/laiqa94/learn-MCP) | Active | 2026-12-05 |
-| phase_2-todo_stack_web_application | TypeScript task app with a Next.js client, API backend, and hosted deployment. | — | [repo](https://github.com/laiqa94/phase_2-todo_stack_web_application) | Quiet | 2026-01-14 |
-| Physical-AI-book | Modular learning platform for Physical AI, robotics, simulation, and hands-on labs. | — | [repo](https://github.com/laiqa94/Physical-AI-book) | Quiet | 2025-12-19 |
-<!-- AUTO:PROJECTS:END -->
+## Status
 
-## Contact
+| BASE | FOCUS | BUILD |
+|:--|:--|:--|
+| Karachi, Pakistan | Full-stack products · agentic AI · MCP | TypeScript · Python · Cloudflare Workers |
 
-[GitHub](https://github.com/laiqa94) · Karachi, Pakistan
-
-<details>
-  <summary>Automation recovery</summary>
-
-  The sync checks only the project rows between the `AUTO:PROJECTS` markers. If an update is incorrect, revert the bot commit or disable **Sync profile README** under Actions. If the workflow fails, check the Actions log for API access, exactly one marker pair, and HTTPS demo availability; unavailable demos are omitted rather than shown as broken links.
-</details>
+<sub>Project highlights refresh daily. Demo links are published only after an HTTPS availability check.</sub>

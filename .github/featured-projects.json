@@ -1,11 +1,11 @@
 [
   {
-    "repo": "learn-MCP",
-    "architecture": "Multi-tenant MCP server and MCP Apps on Cloudflare Workers, with Neon and Better Auth."
+    "repo": "500-mcqs",
+    "architecture": "TypeScript assessment app with interactive question flows and a Vercel deployment."
   },
   {
     "repo": "phase_2-todo_stack_web_application",
-    "architecture": "TypeScript task app with a Next.js client, API backend, and hosted deployment."
+    "architecture": "Next.js task experience backed by a Python API, with separate frontend and backend deployments."
   },
   {
     "repo": "Physical-AI-book",

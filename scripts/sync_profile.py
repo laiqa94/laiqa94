@@ -4,7 +4,7 @@
 import json
 import os
 import re
-from datetime import datetime, timedelta, timezone
+import sys
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
@@ -17,10 +17,9 @@ API_ROOT = "https://api.github.com"
 API_VERSION = "2022-11-28"
 PROJECTS_PATH = ROOT / ".github" / "featured-projects.json"
 README_PATH = ROOT / "README.md"
-START_MARKER = "<!-- AUTO:PROJECTS:START -->"
-END_MARKER = "<!-- AUTO:PROJECTS:END -->"
+START_MARKER = "<!-- AUTO:START -->"
+END_MARKER = "<!-- AUTO:END -->"
 USER_AGENT = "laiqa94-profile-readme"
-ACTIVE_WINDOW = timedelta(days=180)
 
 
 def request_json(url, token):
@@ -109,22 +108,8 @@ def validate_demo_url(url):
     return final_url
 
 
-def project_status(repository, today):
-    if repository["archived"]:
-        return "Archived"
-    pushed_at = datetime.fromisoformat(
-        repository["pushed_at"].replace("Z", "+00:00")
-    )
-    if pushed_at.date() >= today - ACTIVE_WINDOW:
-        return "Active"
-    return "Quiet"
-
-
-def render_projects(projects, repositories, today):
-    rows = [
-        "| Project | Architecture | Live demo | Repository | Status | Activity |",
-        "|:--|:--|:--|:--|:--|:--|",
-    ]
+def render_projects(projects, repositories):
+    rows = []
     for project in projects:
         name = markdown_cell(repositories[project["repo"]]["name"])
         summary = markdown_cell(project["architecture"])
@@ -132,17 +117,50 @@ def render_projects(projects, repositories, today):
         repo_url = f"https://github.com/{USERNAME}/{quote(repository['name'])}"
         demo_url = validate_demo_url((repository.get("homepage") or "").strip())
         demo = f"[open]({demo_url.replace(')', '%29')})" if demo_url else "—"
-        pushed_at = datetime.fromisoformat(
-            repository["pushed_at"].replace("Z", "+00:00")
-        )
-        rows.append(
-            f"| {name} | {summary} | {demo} | [repo]({repo_url}) | "
-            f"{project_status(repository, today)} | {pushed_at:%Y-%m-%d} |"
-        )
+        rows.append(f"| {name} | {summary} | {demo} | [repo]({repo_url}) |")
     return "\n".join(rows)
 
 
-def update_readme(token, now=None):
+def verify_readme_media(readme):
+    sources = re.findall(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)", readme)
+    sources.extend(
+        re.findall(r"<img\b[^>]*\bsrc=[\"']([^\"']+)[\"']", readme, re.IGNORECASE)
+    )
+    for source in sources:
+        parsed = urlsplit(source)
+        if parsed.scheme or parsed.netloc:
+            if parsed.scheme != "https" or not parsed.hostname:
+                raise ValueError(f"Image and badge URLs must use HTTPS: {source!r}")
+            request = Request(source, headers={"User-Agent": USER_AGENT}, method="HEAD")
+            try:
+                with urlopen(request, timeout=15) as response:
+                    status = response.status
+                    final_url = response.geturl()
+            except HTTPError as error:
+                if error.code not in (405, 501):
+                    raise ValueError(
+                        f"Image or badge URL returned HTTP {error.code}: {source}"
+                    ) from error
+                request = Request(
+                    source,
+                    headers={"Range": "bytes=0-0", "User-Agent": USER_AGENT},
+                )
+                with urlopen(request, timeout=15) as response:
+                    status = response.status
+                    final_url = response.geturl()
+            if status < 200 or status >= 400:
+                raise ValueError(f"Image or badge URL returned HTTP {status}: {source}")
+            final = urlsplit(final_url)
+            if final.scheme != "https" or not final.hostname:
+                raise ValueError(f"Image or badge redirected outside HTTPS: {source}")
+            continue
+
+        target = (ROOT / parsed.path).resolve()
+        if not target.is_relative_to(ROOT) or not target.is_file():
+            raise ValueError(f"Local image or badge does not exist: {source}")
+
+
+def update_readme(token):
     with PROJECTS_PATH.open(encoding="utf-8") as project_file:
         projects = json.load(project_file)
     if not isinstance(projects, list) or len(projects) != 3:
@@ -170,17 +188,18 @@ def update_readme(token, now=None):
     readme = README_PATH.read_text(encoding="utf-8")
     updated = replace_projects_section(
         readme,
-        render_projects(
-            projects,
-            repositories,
-            (now or datetime.now(timezone.utc)).date(),
-        ),
+        render_projects(projects, repositories),
     )
     if updated != readme:
         README_PATH.write_text(updated, encoding="utf-8")
 
 
 def main():
+    if sys.argv[1:] == ["--verify-media"]:
+        verify_readme_media(README_PATH.read_text(encoding="utf-8"))
+        return
+    if sys.argv[1:]:
+        raise ValueError(f"Unexpected arguments: {' '.join(sys.argv[1:])}")
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise ValueError("GITHUB_TOKEN is required to refresh profile project activity")
