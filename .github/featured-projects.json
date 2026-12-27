@@ -1,22 +1,14 @@
 [
   {
-    "repo": "game-master-agent",
-    "summary": "Multi-agent game master built with the OpenAI Agents SDK and Chainlit."
-  },
-  {
-    "repo": "Phase-3-chatbot-Todo",
-    "summary": "Conversational AI for creating and managing tasks."
-  },
-  {
-    "repo": "Physical-AI-book",
-    "summary": "A practical, published learning experience for Physical AI."
-  },
-  {
-    "repo": "Education_Learning_Platfrom",
-    "summary": "A digital learning platform focused on clear, accessible education."
+    "repo": "learn-MCP",
+    "architecture": "Multi-tenant MCP server and MCP Apps on Cloudflare Workers, with Neon and Better Auth."
   },
   {
     "repo": "phase_2-todo_stack_web_application",
-    "summary": "A full-stack task application with a typed frontend and cloud API."
+    "architecture": "TypeScript task app with a Next.js client, API backend, and hosted deployment."
+  },
+  {
+    "repo": "Physical-AI-book",
+    "architecture": "Modular learning platform for Physical AI, robotics, simulation, and hands-on labs."
   }
 ]

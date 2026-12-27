@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Laiqa Khan monogram</title>
+  <rect x="1" y="1" width="94" height="94" rx="18" fill="#151719"/>
+  <path d="M28 24v48h36" fill="none" stroke="#e8e6df" stroke-linecap="square" stroke-width="5"/>
+  <path d="M49 48 68 29M49 48l19 19" fill="none" stroke="#9da39b" stroke-linecap="square" stroke-width="4"/>
+  <circle cx="68" cy="29" r="3" fill="#91a69c"/>
+  <circle cx="68" cy="67" r="3" fill="#91a69c"/>
+</svg>
