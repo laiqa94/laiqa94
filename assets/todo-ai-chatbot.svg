@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-labelledby="title">
+  <title id="title">Todo AI Chatbot — conversational task management</title>
+  <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#155e75"/></linearGradient></defs>
+  <rect width="720" height="180" rx="18" fill="url(#g)"/><circle cx="580" cy="88" r="82" fill="#22d3ee" opacity=".13"/>
+  <g fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M529 51h102a13 13 0 0 1 13 13v43a13 13 0 0 1-13 13h-48l-24 19v-19h-30a13 13 0 0 1-13-13V64a13 13 0 0 1 13-13z"/><path d="M548 77h47M548 94h64"/><circle cx="615" cy="77" r="3" fill="#67e8f9"/></g>
+  <g font-family="Segoe UI,Arial,sans-serif"><text x="42" y="73" fill="#a5f3fc" font-size="13" font-weight="700" letter-spacing="2">CONVERSATIONAL TASKS</text><text x="40" y="119" fill="#fff" font-size="31" font-weight="700">Todo AI Chatbot</text><text x="42" y="148" fill="#cffafe" font-size="15">Talk through tasks with an AI assistant</text></g>
+</svg>
