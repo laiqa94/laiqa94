@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import sync_profile
 from sync_profile import (
+    render_projects,
     replace_projects_section,
     update_readme,
     validate_demo_url,
@@ -23,11 +24,11 @@ class SyncProfileTests(unittest.TestCase):
             "Intro\n<!-- AUTO:START -->old<!-- AUTO:END -->\nOutro"
         )
 
-        updated = replace_projects_section(readme, "| Project |")
+        updated = replace_projects_section(readme, "## Project")
 
         self.assertEqual(
             updated,
-            "Intro\n<!-- AUTO:START -->\n| Project |\n"
+            "Intro\n<!-- AUTO:START -->\n## Project\n"
             "<!-- AUTO:END -->\nOutro",
         )
 
@@ -43,6 +44,28 @@ class SyncProfileTests(unittest.TestCase):
             with self.subTest(count=count):
                 with self.assertRaisesRegex(ValueError, f"found {count}"):
                     replace_projects_section(readme, "content")
+
+    def test_project_list_renders_responsive_links_and_summaries(self):
+        projects = [
+            {"repo": "learn-MCP", "architecture": "MCP server."},
+            {"repo": "game-master-agent", "architecture": "AI game master."},
+        ]
+        repositories = {
+            "learn-MCP": {
+                "name": "learn-MCP",
+                "homepage": "https://agentfactory.panaversity.org/building-ai-workers/overview/",
+            },
+            "game-master-agent": {"name": "game-master-agent", "homepage": ""},
+        }
+
+        rendered = render_projects(projects, repositories)
+
+        self.assertIn("### [learn-MCP](https://github.com/laiqa94/learn-MCP)", rendered)
+        self.assertIn("MCP server.", rendered)
+        self.assertIn("[Project site](https://agentfactory.panaversity.org/", rendered)
+        self.assertIn("### [game-master-agent]", rendered)
+        self.assertIn("[Repository](https://github.com/laiqa94/game-master-agent)", rendered)
+        self.assertNotIn("| Project |", rendered)
 
     def test_demo_probe_omits_gone_links_and_rejects_unsafe_schemes(self):
         error = HTTPError("https://example.com", 404, "gone", {}, None)
@@ -103,12 +126,9 @@ class SyncProfileTests(unittest.TestCase):
             self.assertEqual(readme_path.stat().st_mtime_ns, written_at)
             self.assertTrue(updated.startswith("Intro\n"))
             self.assertTrue(updated.endswith("\nOutro"))
-            self.assertIn("| Project | Architecture | Live demo | Repository |", updated)
-            self.assertIn(
-                "| learn-MCP | MCP server. | — | "
-                "[repo](https://github.com/laiqa94/learn-MCP) |",
-                updated,
-            )
+            self.assertIn("### [learn-MCP]", updated)
+            self.assertIn("MCP server.", updated)
+            self.assertNotIn("| Project |", updated)
 
     def test_media_verification_accepts_local_assets_and_rejects_missing_files(self):
         with tempfile.TemporaryDirectory() as directory:
