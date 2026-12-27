@@ -1,0 +1,22 @@
+[
+  {
+    "repo": "game-master-agent",
+    "summary": "Multi-agent game master built with the OpenAI Agents SDK and Chainlit."
+  },
+  {
+    "repo": "Phase-3-chatbot-Todo",
+    "summary": "Conversational AI for creating and managing tasks."
+  },
+  {
+    "repo": "Physical-AI-book",
+    "summary": "A practical, published learning experience for Physical AI."
+  },
+  {
+    "repo": "Education_Learning_Platfrom",
+    "summary": "A digital learning platform focused on clear, accessible education."
+  },
+  {
+    "repo": "phase_2-todo_stack_web_application",
+    "summary": "A full-stack task application with a typed frontend and cloud API."
+  }
+]
