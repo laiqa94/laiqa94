@@ -10,22 +10,35 @@
 
 ## About
 
-I design and build **production-minded full-stack applications**, **agentic AI systems**, and **cloud-native developer tools**. My work connects polished TypeScript interfaces with Python services, MCP integrations, and reliable serverless infrastructure.
+I am **Laiqa Khan**, a Full-Stack Web Developer and Cloud-Native Agentic AI Engineer based in Karachi, Pakistan. I design and build production-minded applications that connect polished web interfaces, reliable backend services, AI agents, and scalable cloud infrastructure.
+
+My approach combines practical engineering with careful system design: clear contracts, focused services, observable behavior, and maintainable code.
 
 <table>
   <tr>
-    <td><strong>Currently exploring</strong></td>
+    <td><strong>Currently focused on</strong></td>
     <td>Agentic workflows · MCP servers · cloud-native architectures</td>
   </tr>
   <tr>
-    <td><strong>Working with</strong></td>
-    <td>TypeScript · Python · Next.js · FastAPI · Cloudflare Workers</td>
+    <td><strong>Core stack</strong></td>
+    <td>TypeScript · Python · Next.js · React · FastAPI · Cloudflare Workers</td>
   </tr>
   <tr>
-    <td><strong>Based in</strong></td>
+    <td><strong>Data and deployment</strong></td>
+    <td>PostgreSQL · Neon · Vercel · Docker · Git</td>
+  </tr>
+  <tr>
+    <td><strong>Location</strong></td>
     <td>Karachi, Pakistan</td>
   </tr>
 </table>
+
+## What I Build
+
+- Full-stack web applications with typed TypeScript frontends and Python or Node.js backends
+- Agentic AI systems that coordinate tools, services, and structured workflows
+- MCP integrations for developer tools, AI assistants, and cloud-based applications
+- Cloud-native services designed for reliable deployment and incremental iteration
 
 ## Technology
 
@@ -44,7 +57,7 @@ I design and build **production-minded full-stack applications**, **agentic AI s
 
 </div>
 
-## Featured engineering
+## Featured Engineering
 
 <!-- AUTO:START -->
 | Project | Architecture | Live demo | Repository |
@@ -54,11 +67,17 @@ I design and build **production-minded full-stack applications**, **agentic AI s
 | Physical-AI-book | Modular learning platform for Physical AI, robotics, simulation, and practical labs. | [open](https://physical-ai-book-drab.vercel.app) | [repo](https://github.com/laiqa94/Physical-AI-book) |
 <!-- AUTO:END -->
 
-## Engineering principles
+## Engineering Principles
 
 - **Ship complete systems** — user experience, APIs, state, deployment, and observability.
 - **Keep boundaries explicit** — typed contracts, focused services, and predictable tool orchestration.
 - **Prefer measurable progress** — small iterations, automated checks, and production feedback.
+- **Build for maintainability** — readable code, clear documentation, and reproducible workflows.
+
+## Connect
+
+- Explore the repositories: [github.com/laiqa94](https://github.com/laiqa94)
+- Open to engineering collaboration and learning-oriented projects.
 
 <div align="center">
   <sub>Featured projects refresh daily. Demo links remain visible only after an HTTPS availability check.</sub>
